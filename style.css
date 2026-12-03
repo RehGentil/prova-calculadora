@@ -1,0 +1,81 @@
+/* Fundo */
+body {
+  background-color: #ffe4ec;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* Caixa */
+.calculadora {
+  background-color: #fff0f5;
+  padding: 20px;
+  border-radius: 20px;
+  width: 280px;
+}
+
+h1 {
+  color: #5a2a3c;
+  text-align: center;
+  font-size: 22px;
+  margin-top: 0;
+}
+
+/* Tela */
+#tela {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px;
+  font-size: 28px;
+  text-align: right;
+  border: none;
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: #5a2a3c;
+  margin-bottom: 15px;
+}
+
+/* botões */
+.botoes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+/* Estilo dos botões */
+button {
+  padding: 15px;
+  font-size: 20px;
+  border: none;
+  border-radius: 10px;
+  background-color: #f8c8dc;
+  color: #5a2a3c;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #f4b0cb;
+}
+
+/* Botões de operação*/
+.operador {
+  background-color: #f4a6c0;
+}
+
+/* Botão C */
+.limpar {
+  grid-column: span 3;
+}
+
+/* Botão 0 */
+.zero {
+  grid-column: span 2;
+}
+
+/* Botão = */
+.igual {
+  background-color: #e88aa8;
+}
