@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="calculadora">
+    <h1>Calculadora</h1>
+
+    <!-- tela -->
+    <input type="text" id="tela" value="0" readonly>
+    <!-- botões -->
+    <div class="botoes">
+      <button class="limpar" onclick="limpar()">C</button>
+      <button class="operador" onclick="escolherOperacao('÷')">÷</button>
+      <button onclick="adicionarNumero('7')">7</button>
+      <button onclick="adicionarNumero('8')">8</button>
+      <button onclick="adicionarNumero('9')">9</button>
+      <button class="operador" onclick="escolherOperacao('×')">×</button>
+      <button onclick="adicionarNumero('4')">4</button>
+      <button onclick="adicionarNumero('5')">5</button>
+      <button onclick="adicionarNumero('6')">6</button>
+      <button class="operador" onclick="escolherOperacao('-')">-</button>
+      <button onclick="adicionarNumero('1')">1</button>
+      <button onclick="adicionarNumero('2')">2</button>
+      <button onclick="adicionarNumero('3')">3</button>
+      <button class="operador" onclick="escolherOperacao('+')">+</button>
+      <button class="zero" onclick="adicionarNumero('0')">0</button>
+      <button onclick="adicionarNumero('.')">.</button>
+      <button class="igual" onclick="calcular()">=</button>
+    </div>
+  </div>
+
+  <script>
+    // valores da conta
+    let numeroAtual = "";     // num que está sendo digitado
+    let numeroAnterior = "";  // primeiro num da conta
+    let operacao = "";        // operação escolhida
+
+    // texto na tela
+    function atualizarTela(texto) {
+      document.getElementById("tela").value = texto;
+    }
+
+    function adicionarNumero(numero) {
+      // não coloca dois pontos no mesmo num
+      if (numero === "." && numeroAtual.includes(".")) {
+        return;
+      }
+      numeroAtual = numeroAtual + numero;
+      atualizarTela(numeroAtual);
+    }
+
+    function escolherOperacao(simbolo) {
+      if (numeroAtual === "") {
+        return; // ainda não digitou nenhum número
+      }
+      numeroAnterior = numeroAtual;
+      numeroAtual = "";
+      operacao = simbolo;
+      atualizarTela(numeroAnterior + " " + simbolo);
+    }
+
+    function calcular() {
+      if (numeroAnterior === "" || numeroAtual === "") {
+        return; // falta algum número
+      }
+
+      // texto em número
+      let a = Number(numeroAnterior);
+      let b = Number(numeroAtual);
+      let resultado = 0;
+
+      if (operacao === "+") {
+        resultado = a + b;
+      } else if (operacao === "-") {
+        resultado = a - b;
+      } else if (operacao === "×") {
+        resultado = a * b;
+      } else if (operacao === "÷") {
+        // Não existe divisão por zero
+        if (b === 0) {
+          atualizarTela("Erro");
+          numeroAtual = "";
+          numeroAnterior = "";
+          operacao = "";
+          return;
+        }
+        resultado = a / b;
+      }
+
+      numeroAtual = String(resultado);
+      numeroAnterior = "";
+      operacao = "";
+      atualizarTela(numeroAtual);
+    }
+
+    // apaga tudo
+    function limpar() {
+      numeroAtual = "";
+      numeroAnterior = "";
+      operacao = "";
+      atualizarTela("0");
+    }
+  </script>
+
+</body>
+</html>
